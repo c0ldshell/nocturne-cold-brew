@@ -738,7 +738,7 @@ select:focus-visible{
   font-weight:900;
   font-stretch:116%;
   font-size:clamp(36px,6vw,74px);
-  line-height:.94;
+  line-height:1.12;
   letter-spacing:-.015em;
   text-transform:uppercase;
   color:#f3f6fa;
@@ -748,7 +748,7 @@ select:focus-visible{
   font-weight:860;
   font-stretch:114%;
   font-size:clamp(26px,3.6vw,44px);
-  line-height:1.02;
+  line-height:1.12;
   letter-spacing:-.01em;
   text-transform:uppercase;
   color:#f3f6fa;
@@ -954,7 +954,7 @@ select:focus-visible{
   font-weight:850;
   font-stretch:112%;
   font-size:20px;
-  line-height:1.12;
+  line-height:1.18;
   letter-spacing:-.01em;
   text-transform:uppercase;
   color:#fff;
@@ -1304,11 +1304,40 @@ select:focus-visible{
 }
 .pd-price-box{
   display:flex;
-  align-items:baseline;
-  gap:14px;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 14px;
 }
-.pd-price-now{font-size:34px;font-weight:700;color:#fff}
-.pd-price-unit{font-size:14px;color:var(--muted)}
+.pd-price-now{
+  font-size:34px;
+  font-weight:700;
+  line-height:1.1;
+  color:#fff;
+  white-space:nowrap;
+}
+.pd-price-old{
+  text-decoration:line-through;
+  color:var(--subtle);
+  font-size:18px;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.pd-save-pill{
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(207,158,97,.16);
+  border:1px solid rgba(207,158,97,.45);
+  color:var(--gold-bright);
+  font-size:12px;
+  font-weight:600;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.pd-price-unit{
+  font-size:14px;
+  color:var(--muted);
+  white-space:nowrap;
+}
 
 .meters{
   display:grid;
@@ -3656,7 +3685,7 @@ const FAQS = [
   let reduced = rmq.matches;
 
   /* ── Utilities ── */
-  const fmtPrice = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  const fmtPrice = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
   const esc = (s) => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const pluralItems = (n) => {
     const m10 = n % 10, m100 = n % 100;
@@ -5683,8 +5712,8 @@ const FAQS = [
 
             <div class="pd-price-box" id="pd-price-box">
               <span class="pd-price-now" id="pd-price-now">${fmtPrice(initInfo.unitPrice)}</span>
-              <span id="pd-price-old" style="text-decoration:line-through;color:var(--subtle);font-size:18px;${initInfo.oldPrice ? '' : 'display:none'}">${initInfo.oldPrice ? fmtPrice(initInfo.oldPrice) : ''}</span>
-              ${!p.hasPacks && p.oldPrice ? `<span style="padding:4px 10px;border-radius:999px;background:rgba(207,158,97,.16);border:1px solid rgba(207,158,97,.45);color:var(--gold-bright);font-size:12px;font-weight:600;">Экономия ${fmtPrice(p.oldPrice - p.price)}</span>` : ''}
+              <span class="pd-price-old" id="pd-price-old" style="${initInfo.oldPrice ? '' : 'display:none'}">${initInfo.oldPrice ? fmtPrice(initInfo.oldPrice) : ''}</span>
+              ${!p.hasPacks && p.oldPrice ? `<span class="pd-save-pill">Экономия ${fmtPrice(p.oldPrice - p.price)}</span>` : ''}
               <span class="pd-price-unit" id="pd-price-unit">${p.hasPacks && initPackQty > 1 ? `${fmtPrice(initInfo.perCan)} за банку` : esc(p.volume)}</span>
             </div>
 
@@ -6047,7 +6076,7 @@ const FAQS = [
           <span>${esc(art.category)}</span>
           <span class="dim">${esc(art.date)} · ${esc(art.readTime)}</span>
         </div>
-        <h1 class="display-h1 rv" style="font-size:clamp(30px,4.5vw,52px);line-height:1.02;--rv-d:60ms">${esc(art.title)}</h1>
+        <h1 class="display-h1 rv" style="font-size:clamp(30px,4.5vw,52px);line-height:1.14;--rv-d:60ms">${esc(art.title)}</h1>
         <p class="lead rv" style="margin-top:16px;--rv-d:110ms">${esc(art.excerpt)}</p>
 
         <img class="art-cover rv rv-scale" src="${art.img}" alt="${esc(art.title)}" style="--rv-d:140ms">
